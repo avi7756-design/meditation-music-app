@@ -125,6 +125,47 @@
   }
   .empty b{color:var(--ink); font-size:20px; display:block; margin-bottom:6px}
 
+  /* ---------- my links ---------- */
+  .addcta{
+    display:flex; align-items:center; gap:16px; width:100%; text-align:right; margin-top:12px;
+    background:var(--accent); color:var(--accent-ink); border:0; border-radius:22px; padding:18px; box-shadow:var(--shadow);
+  }
+  .addcta .plus{flex:0 0 auto; width:58px; height:58px; border-radius:18px; display:grid; place-items:center; font-size:32px; font-weight:800; border:2px solid currentColor}
+  .addcta b{font-size:22px; display:block; line-height:1.2}
+  .addcta span span{font-size:15px}
+  .addhere{
+    width:100%; background:var(--card); color:var(--accent); border:2px dashed var(--accent);
+    border-radius:18px; padding:14px; font-weight:800; font-size:18px; margin-bottom:12px;
+  }
+  .mode .num.own{background:var(--accent); color:var(--accent-ink)}
+  .mine{background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden}
+  .mine .item{border:0; background:none; border-radius:0}
+  .item .t span.tag{display:inline-block; background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:1px 10px; font-size:13px; font-weight:800; margin-inline-end:6px}
+  .item .t span.memo{display:block; color:var(--ink); font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere}
+  .item .stars{flex:0 0 auto; color:var(--amber); font-weight:800; font-size:15px; letter-spacing:1px}
+  .acts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 16px 14px}
+  .acts button,.plain{
+    border:1px solid var(--line); background:var(--card2); color:var(--ink); border-radius:14px; font-weight:700; font-size:16px; padding:8px;
+  }
+  .field{margin-bottom:18px}
+  .field label,.field .lab{display:block; font-weight:800; font-size:17px; margin-bottom:6px}
+  .field input[type=text],.field input[type=url],.field textarea,.panel textarea{
+    width:100%; font:inherit; font-size:17px; color:var(--ink); background:var(--card2);
+    border:1px solid var(--line); border-radius:14px; padding:13px 14px;
+  }
+  .field input:focus-visible,.field textarea:focus-visible,.panel textarea:focus-visible{outline:3px solid var(--amber); outline-offset:1px}
+  .hint{color:var(--muted); font-size:14px; margin:6px 2px 0}
+  .err{color:var(--fav); font-weight:800; font-size:16px; margin:0 0 12px}
+  .starpick{display:flex; gap:6px}
+  .starpick button{border:0; background:none; color:var(--amber); font-size:34px; line-height:1; width:52px; min-height:52px; padding:0}
+  .save{width:100%; border:0; border-radius:18px; background:var(--accent); color:var(--accent-ink); font-weight:800; font-size:20px; min-height:60px}
+  .cancel{width:100%; border:0; background:none; color:var(--muted); font-weight:800; margin-top:6px}
+  .openyt{
+    display:block; text-align:center; text-decoration:none; background:var(--card); color:var(--ink);
+    border:1px solid var(--line); border-radius:18px; padding:14px; font-weight:800; margin:0 0 12px;
+  }
+  .memo-box{background:var(--amber-bg); border-radius:14px; padding:12px 14px; margin:0 0 12px; white-space:pre-wrap; overflow-wrap:anywhere}
+
   /* ---------- player ---------- */
   .player-frame{
     position:relative; width:100%; aspect-ratio:16/9; background:#000;
@@ -219,6 +260,11 @@
 
     <div class="modes" id="modes"></div>
 
+    <button class="addcta" id="addBtn">
+      <span class="plus" aria-hidden="true">+</span>
+      <span><b>הוספת קישור משלי</b><span>יוטיוב או כל מקור אחר, עם כוכבים והערות</span></span>
+    </button>
+
     <p class="note">הסרטונים מגיעים מ־YouTube. אם מופיעה פרסומת, היא תלויה במנוי YouTube Premium שלכם — אי אפשר לחסום אותה מכאן.</p>
   </section>
 
@@ -227,6 +273,7 @@
     <button class="back" data-go="home">‹ חזרה לבחירה</button>
     <h2 id="listTitle"></h2>
     <p class="list-sub" id="listSub"></p>
+    <button class="addhere" id="addHere">+ הוספת קישור לקטגוריה זו</button>
     <div class="items" id="items"></div>
     <div class="empty" id="listEmpty" hidden>
       <b>עדיין אין כאן כלום</b>
@@ -235,12 +282,52 @@
     <p class="note" id="learnNote"></p>
   </section>
 
+  <!-- ======== ADD / EDIT LINK ======== -->
+  <section id="view-form" aria-label="הוספת קישור" hidden>
+    <button class="back" id="formBack">‹ חזרה</button>
+    <h2 id="formTitle">הוספת קישור</h2>
+    <p class="list-sub">נשמר רק במכשיר הזה. אחרים שפותחים את האפליקציה לא רואים את זה.</p>
+    <form class="panel" id="linkForm" novalidate>
+      <div class="field">
+        <label for="fUrl">קישור</label>
+        <input type="url" id="fUrl" dir="ltr" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." />
+        <p class="hint" id="urlHint" role="status">אם זה יוטיוב, ננסה למלא את השם לבד</p>
+      </div>
+      <div class="field">
+        <label for="fTitle">שם</label>
+        <input type="text" id="fTitle" autocomplete="off" maxlength="200" placeholder="איך יקראו לקישור ברשימה" />
+      </div>
+      <div class="field">
+        <span class="lab">קטגוריה</span>
+        <div class="row" id="fCats" role="group" aria-label="בחירת קטגוריה"></div>
+        <div id="newCatBox" hidden style="margin-top:10px">
+          <label for="fNewCat">שם הקטגוריה החדשה</label>
+          <input type="text" id="fNewCat" maxlength="40" autocomplete="off" />
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab">הדירוג שלי</span>
+        <div class="starpick" id="fStars" role="group" aria-label="דירוג 1 עד 5 כוכבים"></div>
+        <p class="hint">הקשה נוספת על אותו כוכב מבטלת את הדירוג.</p>
+      </div>
+      <div class="field">
+        <label for="fNotes">הערות</label>
+        <textarea id="fNotes" rows="3" maxlength="2000" placeholder="למשל: טוב לפני שינה, להקשיב עם אוזניות"></textarea>
+      </div>
+      <p class="err" id="formErr" role="alert" hidden></p>
+      <button class="save" type="submit">שמירה</button>
+      <button class="cancel" type="button" id="formCancel">ביטול</button>
+    </form>
+  </section>
+
   <!-- ======== PLAYER ======== -->
   <section id="view-player" aria-label="נגן" hidden>
     <button class="back" id="playerBack">‹ חזרה לרשימה</button>
     <div class="player-frame"><iframe id="yt" title="נגן YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <p class="now-title" id="nowTitle"></p>
     <p class="now-meta" id="nowMeta"></p>
+    <p class="memo-box" id="nowNotes" hidden></p>
+    <a class="openyt" id="openYt" target="_blank" rel="noopener noreferrer">פתח ביוטיוב</a>
 
     <div class="panel">
       <h3>איך זה היה? מדרגים במספר</h3>
@@ -260,7 +347,7 @@
       <div class="row" id="timerRow" role="group" aria-label="טיימר כיבוי בדקות"></div>
     </div>
 
-    <p class="note">הדירוגים והמועדפים נשמרים בביקור הזה ומשנים את סדר הרשימה מיד: מה שאהבתם עולה למעלה.</p>
+    <p class="note">הדירוגים והמועדפים נשמרים במכשיר הזה ומשנים את סדר הרשימה מיד: מה שאהבתם עולה למעלה.</p>
   </section>
 
   <!-- ======== HELP ======== -->
@@ -277,6 +364,19 @@
 
     <h2 style="margin-top:28px">לשלוח בווטסאפ</h2>
     <p class="list-sub">מעתיקים את כתובת הדף מהדפדפן ושולחים אותה בווטסאפ. מי שפותח מקבל את אותה אפליקציה, ובאותן 4 צעדים מוסיף אותה לאייפון שלו.</p>
+
+    <h2 style="margin-top:28px">העברה בין המחשב לאייפון</h2>
+    <p class="list-sub">הקישורים, הכוכבים וההערות נשמרים בכל מכשיר בנפרד. כאן מעתיקים אותם ממכשיר אחד ומדביקים בשני.</p>
+    <div class="panel">
+      <h3>1. במכשיר שממנו מעבירים</h3>
+      <div class="row"><button class="chip" id="expCopy">העתקת הנתונים</button><button class="chip" id="expFile">הורדת קובץ</button></div>
+    </div>
+    <div class="panel">
+      <h3>2. במכשיר שאליו מעבירים</h3>
+      <textarea id="impText" rows="3" dir="ltr" aria-label="הדבקת הנתונים" placeholder="{ ... }"></textarea>
+      <div class="row" style="margin-top:8px"><button class="chip" id="impBtn">ייבוא מההדבקה</button><button class="chip" id="impPick">ייבוא מקובץ</button></div>
+      <input type="file" id="impFile" accept=".json,application/json,text/plain" hidden />
+    </div>
 
     <h2 style="margin-top:28px">טוב לדעת</h2>
     <ol class="steps">
@@ -341,12 +441,98 @@ var CATS = [
   {key:"fav",     n:5, title:"המועדפים שלי",     sub:"מה ששמרתם לשמיעה נוספת"}
 ];
 
-/* in-session learning state */
+/* learning state: saved on this device, except hidden (this visit only) */
 var ratings = {}, favs = {}, hidden = {}, kindWeight = {};
+var myItems = [], myCats = [];
 var currentCat = null, currentList = [], current = null, timerId = null, timerEnd = 0, timerTick = null;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+/* ---------- my links: private storage on this device ---------- */
+var STORE_KEY = "meditation-music-app.v1";
+var ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
+function snapshot(){ return {app:"meditation-music-app", version:1, items:myItems, cats:myCats, ratings:ratings, favs:favs, kindWeight:kindWeight}; }
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot())); return true; }
+  catch(e){ return false; }
+}
+function saveOrWarn(okMsg){ toast(save() ? okMsg : "הדפדפן לא מאפשר שמירה. הנתונים יימחקו בסגירה"); }
+function newId(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function cleanUrl(raw){
+  var s = String(raw || "").trim();
+  if (!s) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+  try { var u = new URL(s); }
+  catch(e){ return null; }
+  return (u.protocol === "http:" || u.protocol === "https:") && u.hostname.indexOf(".") > 0 ? u.href : null;
+}
+function ytId(url){
+  try { var u = new URL(url); } catch(e){ return null; }
+  var h = u.hostname.toLowerCase().replace(/^(www|m|music)\./, ""), id = null, m;
+  if (h === "youtu.be") id = u.pathname.split("/")[1];
+  else if (h === "youtube.com" || h === "youtube-nocookie.com"){
+    if (u.pathname === "/watch") id = u.searchParams.get("v");
+    else if ((m = u.pathname.match(/^\/(shorts|embed|live|v)\/([^\/]+)/))) id = m[2];
+  }
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+function sameKey(url){
+  var y = ytId(url); if (y) return "yt:" + y;
+  var u = new URL(url);
+  return u.hostname.toLowerCase().replace(/^www\./, "") + u.pathname.replace(/\/+$/, "") + u.search;
+}
+function findDuplicate(url, exceptId){
+  var k = sameKey(url);
+  var built = VIDEOS.filter(function(v){ return "yt:" + v.id === k; })[0];
+  return built || myItems.filter(function(v){ return v.id !== exceptId && sameKey(v.url) === k; })[0] || null;
+}
+function makeItem(id, url, title, cat, notes){
+  var y = ytId(url);
+  return {id:id, url:url, yt:y, t:title, kind:y ? "יוטיוב" : new URL(url).hostname.replace(/^www\./, ""), score:80, cats:[cat], notes:notes, own:true};
+}
+function allCats(){ return CATS.concat(myCats.map(function(c, i){ return {key:c.key, n:CATS.length + 1 + i, title:c.title, sub:"הקטגוריה שלי", own:true}; })); }
+function allItems(){ return myItems.concat(VIDEOS); }
+function pruneCats(){ myCats = myCats.filter(function(c){ return myItems.some(function(v){ return v.cats[0] === c.key; }); }); }
+function starText(n){ return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+/* merge data from storage or an import; every value is checked. returns [added, skipped] */
+function mergeData(d){
+  var added = 0, skipped = 0, map = Object.create(null), idMap = Object.create(null);
+  if (!d || typeof d !== "object" || !Array.isArray(d.items)) return null;
+  (Array.isArray(d.cats) ? d.cats : []).forEach(function(c){
+    if (!c || typeof c.title !== "string" || !ID_RE.test(c.key) || !c.title.trim()) return;
+    var title = c.title.trim().slice(0,40);
+    var have = allCats().filter(function(x){ return x.title === title && x.key !== "fav"; })[0];
+    if (!have){
+      have = {key:allCats().some(function(x){ return x.key === c.key; }) ? newId("c") : c.key, title:title};
+      myCats.push(have);
+    }
+    map[c.key] = have.key;
+  });
+  d.items.forEach(function(v){
+    var url = v && typeof v.url === "string" ? cleanUrl(v.url) : null;
+    if (!url || typeof v.t !== "string" || !v.t.trim() || findDuplicate(url)){ skipped++; return; }
+    var want = Array.isArray(v.cats) ? String(v.cats[0]) : "", cat = map[want] || want;
+    if (cat === "fav" || !allCats().some(function(c){ return c.key === cat; })) cat = "sleep";
+    var id = ID_RE.test(v.id) && !allItems().some(function(x){ return x.id === v.id; }) ? v.id : newId("u");
+    idMap[v.id] = id;
+    myItems.push(makeItem(id, url, v.t.trim().slice(0,200), cat, typeof v.notes === "string" ? v.notes.slice(0,2000) : ""));
+    added++;
+  });
+  function known(id){ return allItems().some(function(x){ return x.id === id; }); }
+  Object.keys(d.ratings || {}).forEach(function(k){
+    var id = idMap[k] || k, n = d.ratings[k];
+    if (known(id) && !ratings[id] && n >= 1 && n <= 5 && n % 1 === 0) ratings[id] = n;
+  });
+  Object.keys(d.favs || {}).forEach(function(k){ var id = idMap[k] || k; if (known(id) && d.favs[k] === true) favs[id] = true; });
+  Object.keys(d.kindWeight || {}).forEach(function(k){
+    if (VIDEOS.some(function(v){ return v.kind === k; }) && kindWeight[k] === undefined && isFinite(d.kindWeight[k])) kindWeight[k] = +d.kindWeight[k];
+  });
+  pruneCats();
+  return [added, skipped];
+}
+try { mergeData(JSON.parse(localStorage.getItem(STORE_KEY) || "null")); } catch(e){}
+
 function adjScore(v){
   var s = v.score + (kindWeight[v.kind] || 0);
   if (ratings[v.id]) s += (ratings[v.id] - 3) * 4;
@@ -360,7 +546,7 @@ function toast(msg){
 
 /* ---------- views ---------- */
 function show(view){
-  ["home","list","player","help"].forEach(function(v){ $("view-"+v).hidden = (v !== view); });
+  ["home","list","form","player","help"].forEach(function(v){ $("view-"+v).hidden = (v !== view); });
   var navKey = view === "list" && currentCat === "fav" ? "fav" : (view === "help" ? "help" : "home");
   document.querySelectorAll("nav button").forEach(function(b){
     if (b.dataset.go === navKey) b.setAttribute("aria-current","page");
@@ -388,13 +574,13 @@ function renderHome(){
   var h = new Date().getHours();
   $("greet").textContent = h < 5 ? "לילה טוב" : h < 12 ? "בוקר טוב" : h < 18 ? "צהריים טובים" : "ערב טוב";
   var rec = recommendedCat();
-  $("modes").innerHTML = CATS.map(function(c){
+  $("modes").innerHTML = allCats().map(function(c){
     var count = c.key === "fav"
       ? Object.keys(favs).length
-      : VIDEOS.filter(function(v){ return v.cats.indexOf(c.key) > -1 && !hidden[v.id]; }).length;
+      : allItems().filter(function(v){ return v.cats.indexOf(c.key) > -1 && !hidden[v.id]; }).length;
     return '<button class="mode' + (c.key === "fav" ? " wide" : "") + '" data-cat="' + c.key + '">' +
-      '<span class="num">' + c.n + '</span>' +
-      '<span><b>' + c.title + '</b><span>' + c.sub + ' · ' + count + ' סרטונים</span></span>' +
+      '<span class="num' + (c.own ? " own" : "") + '">' + c.n + '</span>' +
+      '<span><b>' + esc(c.title) + '</b><span>' + c.sub + ' · ' + count + ' פריטים</span></span>' +
       (c.key === rec ? '<span class="rec">מתאים לשעה</span>' : '') +
       '</button>';
   }).join("");
@@ -423,18 +609,29 @@ $("breathBtn").addEventListener("click", function(){
 function openCat(key){
   stopPlayer();
   currentCat = key;
-  var cat = CATS.filter(function(c){ return c.key === key; })[0];
-  currentList = VIDEOS.filter(function(v){
+  var cat = allCats().filter(function(c){ return c.key === key; })[0];
+  if (!cat){ renderHome(); show("home"); return; }
+  currentList = allItems().filter(function(v){
     if (hidden[v.id]) return false;
     return key === "fav" ? !!favs[v.id] : v.cats.indexOf(key) > -1;
-  }).sort(function(a,b){ return adjScore(b) - adjScore(a); });
+  }).sort(function(a,b){ return (b.own ? 1 : 0) - (a.own ? 1 : 0) || (a.own ? (ratings[b.id] || 0) - (ratings[a.id] || 0) : adjScore(b) - adjScore(a)); });
+  $("addHere").hidden = key === "fav";
 
   $("listTitle").textContent = cat.n + " · " + cat.title;
   $("listSub").textContent = key === "mantra"
     ? "מקישים על מספר, והמנטרה חוזרת בלולאה עד שהטיימר מכבה."
-    : "מקישים על מספר ומנגנים. הציון הגבוה ביותר למעלה.";
+    : "מקישים על מספר ומנגנים. מה שהוספתם למעלה, ואחריו הציון הגבוה ביותר.";
   $("listEmpty").hidden = currentList.length > 0;
   $("items").innerHTML = currentList.map(function(v, i){
+    if (v.own) return '<div class="mine"><button class="item" data-i="' + i + '">' +
+      '<span class="n">' + (i + 1) + '</span>' +
+      '<span class="t"><b>' + esc(v.t) + '</b><span class="tag">הוספתי</span><span>' + esc(v.kind) + (v.yt ? "" : " · נפתח בלשונית חדשה") + '</span>' +
+      (v.notes ? '<span class="memo">' + esc(v.notes) + '</span>' : '') + '</span>' +
+      (ratings[v.id] ? '<span class="stars" aria-label="דירוג ' + ratings[v.id] + ' מתוך 5">' + starText(ratings[v.id]) + '</span>' : '') +
+      '</button><div class="acts">' +
+      '<button data-act="fav" data-i="' + i + '" aria-pressed="' + !!favs[v.id] + '">' + (favs[v.id] ? "♥ במועדפים" : "♡ מועדפים") + '</button>' +
+      '<button data-act="edit" data-i="' + i + '">עריכה</button>' +
+      '<button data-act="del" data-i="' + i + '">מחיקה</button></div></div>';
     var mine = ratings[v.id] ? " · הדירוג שלי: " + ratings[v.id] : "";
     return '<button class="item" data-i="' + i + '">' +
       '<span class="n">' + (i + 1) + '</span>' +
@@ -444,24 +641,165 @@ function openCat(key){
       '</button>';
   }).join("");
   document.querySelectorAll(".item").forEach(function(b){
-    b.addEventListener("click", function(){ play(currentList[+b.dataset.i]); });
+    b.addEventListener("click", function(){ openItem(currentList[+b.dataset.i]); });
+  });
+  document.querySelectorAll("[data-act]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = currentList[+b.dataset.i], y = window.scrollY;
+      if (b.dataset.act === "edit"){ openForm(v, null); return; }
+      if (b.dataset.act === "del"){
+        if (!confirm("למחוק את «" + v.t + "»? אי אפשר לשחזר.")) return;
+        myItems = myItems.filter(function(x){ return x.id !== v.id; });
+        delete favs[v.id]; delete ratings[v.id]; pruneCats();
+        saveOrWarn("הקישור נמחק");
+      } else {
+        if (favs[v.id]) delete favs[v.id]; else favs[v.id] = true;
+        saveOrWarn(favs[v.id] ? "נשמר במועדפים" : "הוסר מהמועדפים");
+      }
+      renderHome(); openCat(currentCat); window.scrollTo(0, y);
+    });
   });
   var learned = Object.keys(ratings).length;
   $("learnNote").textContent = learned
-    ? "הסדר הותאם לפי " + learned + " הדירוגים שלכם בביקור הזה."
+    ? "הסדר הותאם לפי " + learned + " הדירוגים שלכם."
     : "אחרי שמיעה מדרגים 1 עד 5, והרשימה לומדת מהטעם שלכם.";
   show("list");
 }
 
+/* ---------- add / edit form ---------- */
+var editing = null, formCat = "sleep", formStars = 0, formFrom = null, titleReq = 0, autoTitle = "";
+function openForm(item, cat){
+  stopPlayer();
+  editing = item; formFrom = $("view-list").hidden ? null : currentCat;
+  formCat = item ? item.cats[0] : (cat && cat !== "fav" ? cat : "sleep");
+  formStars = item ? ratings[item.id] || 0 : 0;
+  titleReq++; autoTitle = "";
+  $("formTitle").textContent = item ? "עריכת קישור" : "הוספת קישור";
+  $("fUrl").value = item ? item.url : "";
+  $("fTitle").value = item ? item.t : "";
+  $("fNotes").value = item ? item.notes : "";
+  $("fNewCat").value = "";
+  $("urlHint").textContent = "אם זה יוטיוב, ננסה למלא את השם לבד";
+  $("formErr").hidden = true;
+  renderFormCats(); renderFormStars(); show("form");
+}
+function closeForm(){ titleReq++; if (formFrom) openCat(formFrom); else { renderHome(); show("home"); } }
+function renderFormCats(){
+  var list = allCats().filter(function(c){ return c.key !== "fav"; }).concat([{key:"+new", title:"+ קטגוריה חדשה"}]);
+  $("fCats").innerHTML = list.map(function(c){
+    return '<button type="button" class="chip" data-c="' + c.key + '" aria-pressed="' + (c.key === formCat) + '">' + esc(c.title) + '</button>';
+  }).join("");
+  $("newCatBox").hidden = formCat !== "+new";
+  document.querySelectorAll("#fCats button").forEach(function(b){
+    b.addEventListener("click", function(){ formCat = b.dataset.c; renderFormCats(); if (formCat === "+new") $("fNewCat").focus(); });
+  });
+}
+function renderFormStars(){
+  $("fStars").innerHTML = [1,2,3,4,5].map(function(n){
+    return '<button type="button" data-s="' + n + '" aria-pressed="' + (n === formStars) + '" aria-label="' + n + ' כוכבים">' + (n <= formStars ? "★" : "☆") + '</button>';
+  }).join("");
+  document.querySelectorAll("#fStars button").forEach(function(b){
+    b.addEventListener("click", function(){ var n = +b.dataset.s; formStars = formStars === n ? 0 : n; renderFormStars(); });
+  });
+}
+function formError(msg, field){ $("formErr").textContent = msg; $("formErr").hidden = false; if (field) $(field).focus(); }
+function fillTitle(){
+  var url = cleanUrl($("fUrl").value), y = url && ytId(url), req = ++titleReq;
+  if (!y || ($("fTitle").value.trim() && $("fTitle").value !== autoTitle)) return;
+  var watch = encodeURIComponent("https://www.youtube.com/watch?v=" + y);
+  function ask(u){
+    return fetch(u, {credentials:"omit", referrerPolicy:"no-referrer"}).then(function(r){ return r.json(); })
+      .then(function(j){ if (!j || typeof j.title !== "string" || !j.title) throw 0; return j.title; });
+  }
+  $("urlHint").textContent = "מחפש את שם הסרטון...";
+  ask("https://www.youtube.com/oembed?format=json&url=" + watch)
+    .catch(function(){ return ask("https://noembed.com/embed?url=" + watch); })
+    .then(function(t){
+      if (req !== titleReq) return;
+      if (!$("fTitle").value.trim() || $("fTitle").value === autoTitle) $("fTitle").value = autoTitle = t.slice(0,200);
+      $("urlHint").textContent = "השם מולא מיוטיוב. אפשר לשנות אותו";
+    })
+    .catch(function(){ if (req === titleReq) $("urlHint").textContent = "לא הצלחתי למלא את השם. כתבו אותו ידנית"; });
+}
+var urlWait = null;
+$("fUrl").addEventListener("input", function(){ clearTimeout(urlWait); urlWait = setTimeout(fillTitle, 500); });
+$("addBtn").addEventListener("click", function(){ openForm(null, null); });
+$("addHere").addEventListener("click", function(){ openForm(null, currentCat); });
+$("formBack").addEventListener("click", closeForm);
+$("formCancel").addEventListener("click", closeForm);
+$("linkForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  $("formErr").hidden = true;
+  var url = cleanUrl($("fUrl").value), title = $("fTitle").value.trim(), cat = formCat;
+  if (!url) return formError("הקישור לא תקין. צריך כתובת שמתחילה ב־https או http", "fUrl");
+  var dup = findDuplicate(url, editing && editing.id);
+  if (dup) return formError("הקישור כבר קיים: «" + dup.t + "». לא נשמר שוב", "fUrl");
+  if (!title) return formError("חסר שם לקישור", "fTitle");
+  if (cat === "+new"){
+    var name = $("fNewCat").value.trim();
+    if (!name) return formError("חסר שם לקטגוריה החדשה", "fNewCat");
+    var have = allCats().filter(function(c){ return c.title === name && c.key !== "fav"; })[0];
+    if (have) cat = have.key;
+    else { cat = newId("c"); myCats.push({key:cat, title:name}); }
+  }
+  var item = makeItem(editing ? editing.id : newId("u"), url, title, cat, $("fNotes").value.trim());
+  if (editing) myItems = myItems.map(function(x){ return x.id === item.id ? item : x; });
+  else myItems.unshift(item);
+  if (formStars) ratings[item.id] = formStars; else delete ratings[item.id];
+  delete hidden[item.id];
+  pruneCats(); titleReq++;
+  saveOrWarn("נשמר בקטגוריה «" + allCats().filter(function(c){ return c.key === cat; })[0].title + "»");
+  renderHome(); openCat(cat);
+});
+
+/* ---------- export / import ---------- */
+$("expCopy").addEventListener("click", function(){
+  var txt = JSON.stringify(snapshot());
+  function manual(){ $("impText").value = txt; $("impText").select(); toast("הנתונים מסומנים בתיבה למטה. העתיקו אותם ידנית"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast("הועתק. הדביקו במכשיר השני"); }, manual);
+  else manual();
+});
+$("expFile").addEventListener("click", function(){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot(), null, 2)], {type:"application/json"}));
+  a.download = "meditation-links.json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 10000);
+});
+function importText(txt){
+  var res = null;
+  try { res = mergeData(JSON.parse(txt)); } catch(e){}
+  if (!res){ toast("הנתונים לא תקינים. לא יובא כלום"); return; }
+  saveOrWarn("נוספו " + res[0] + " קישורים" + (res[1] ? ", " + res[1] + " דולגו (כפולים או לא תקינים)" : ""));
+  $("impText").value = ""; renderHome();
+}
+$("impBtn").addEventListener("click", function(){ importText($("impText").value); });
+$("impPick").addEventListener("click", function(){ $("impFile").click(); });
+$("impFile").addEventListener("change", function(){
+  var f = this.files[0]; this.value = "";
+  if (f) f.text().then(importText, function(){ toast("לא הצלחתי לקרוא את הקובץ"); });
+});
+
 /* ---------- player ---------- */
+function openItem(v){
+  if (v.own && !v.yt) window.open(v.url, "_blank", "noopener,noreferrer");
+  else play(v);
+}
+function metaText(v, loop){
+  return v.own ? "הוספתי · " + v.kind + (ratings[v.id] ? " · " + starText(ratings[v.id]) : "") + (loop ? " · מתנגן בלולאה" : "")
+    : v.kind + " · ציון התאמה " + adjScore(v) + (loop ? " · מתנגן בלולאה" : "");
+}
 function play(v){
+  var vid = v.own ? v.yt : v.id;
   current = v;
   var loop = currentCat === "mantra";
-  $("yt").src = "https://www.youtube-nocookie.com/embed/" + v.id +
+  $("yt").src = "https://www.youtube-nocookie.com/embed/" + vid +
     "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" +
-    (loop ? "&loop=1&playlist=" + v.id : "");
+    (loop ? "&loop=1&playlist=" + vid : "");
   $("nowTitle").textContent = v.t;
-  $("nowMeta").textContent = v.kind + " · ציון התאמה " + adjScore(v) + (loop ? " · מתנגן בלולאה" : "");
+  $("nowMeta").textContent = metaText(v, loop);
+  $("nowNotes").textContent = v.notes || ""; $("nowNotes").hidden = !v.notes;
+  $("openYt").href = "https://www.youtube.com/watch?v=" + vid;
+  $("hideBtn").hidden = !!v.own;
   renderRate(); renderFav(); renderTimer(0);
   show("player");
 }
@@ -473,14 +811,14 @@ function stopPlayer(){
 }
 $("playerBack").addEventListener("click", function(){ stopPlayer(); openCat(currentCat || "sleep"); renderHome(); });
 $("nextBtn").addEventListener("click", function(){
-  if (!currentList.length) return;
-  var i = currentList.indexOf(current);
-  play(currentList[(i + 1) % currentList.length]);
+  var list = currentList.filter(function(v){ return !v.own || v.yt; });
+  if (!list.length) return;
+  play(list[(list.indexOf(current) + 1) % list.length]);
   toast("עוברים לסרטון הבא");
 });
 $("hideBtn").addEventListener("click", function(){
   if (!current) return;
-  hidden[current.id] = true; delete favs[current.id];
+  hidden[current.id] = true; delete favs[current.id]; save();
   toast("הוסתר. לא יופיע שוב בביקור הזה");
   stopPlayer(); openCat(currentCat || "sleep"); renderHome();
 });
@@ -496,11 +834,12 @@ function renderRate(){
     b.addEventListener("click", function(){
       var n = +b.dataset.r;
       ratings[current.id] = n;
-      kindWeight[current.kind] = (kindWeight[current.kind] || 0) + (n >= 4 ? 2 : n <= 2 ? -2 : 0);
+      if (!current.own) kindWeight[current.kind] = (kindWeight[current.kind] || 0) + (n >= 4 ? 2 : n <= 2 ? -2 : 0);
       renderRate();
-      $("nowMeta").textContent = current.kind + " · ציון התאמה " + adjScore(current);
-      toast(n >= 4 ? "נרשם. דומים לזה יעלו למעלה" : n <= 2 ? "נרשם. דומים לזה ירדו למטה" : "הדירוג נרשם");
-      if (n === 1){ hidden[current.id] = true; }
+      $("nowMeta").textContent = metaText(current, currentCat === "mantra");
+      if (!save()) toast("הדפדפן לא מאפשר שמירה. הנתונים יימחקו בסגירה");
+      else toast(current.own ? "הדירוג נשמר" : n >= 4 ? "נרשם. דומים לזה יעלו למעלה" : n <= 2 ? "נרשם. דומים לזה ירדו למטה" : "הדירוג נרשם");
+      if (n === 1 && !current.own){ hidden[current.id] = true; }
     });
   });
 }
@@ -513,8 +852,8 @@ function renderFav(){
   b.textContent = on ? "♥ במועדפים" : "♡ שמור למועדפים";
 }
 $("favBtn").addEventListener("click", function(){
-  if (favs[current.id]){ delete favs[current.id]; toast("הוסר מהמועדפים"); }
-  else { favs[current.id] = true; toast("נשמר במועדפים, במצב 5"); }
+  if (favs[current.id]){ delete favs[current.id]; saveOrWarn("הוסר מהמועדפים"); }
+  else { favs[current.id] = true; saveOrWarn("נשמר במועדפים, במצב 5"); }
   renderFav(); renderHome();
 });
 
