@@ -49,22 +49,6 @@
   .greet{font-size:15px; font-weight:700; color:var(--muted); margin:2px 0 0}
   h1{font-size:clamp(28px,7vw,40px); line-height:1.15; margin:4px 0 6px; font-weight:800}
   .sub{color:var(--muted); margin:0 0 18px; font-size:17px}
-  .breath{
-    display:flex; align-items:center; gap:16px; width:100%; text-align:right;
-    background:var(--card); border:1px solid var(--line); border-radius:20px;
-    padding:16px 18px; color:var(--ink); box-shadow:var(--shadow); margin-bottom:18px;
-  }
-  .breath .circle{
-    flex:0 0 auto; width:64px; height:64px; border-radius:50%;
-    background:radial-gradient(circle at 35% 35%, #b7adff, var(--accent) 70%);
-    display:grid; place-items:center; color:#fff; font-weight:800; font-size:15px;
-    transition:transform 4s ease-in-out;
-  }
-  .breath.on .circle{animation:breathe 8s ease-in-out infinite}
-  @keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.12)}}
-  @media (prefers-reduced-motion: reduce){.breath.on .circle{animation:none}}
-  .breath b{font-size:19px; display:block}
-  .breath span{color:var(--muted); font-size:15px}
 
   .modes{display:grid; gap:12px}
   @media (min-width:640px){.modes{grid-template-columns:1fr 1fr} .mode.wide{grid-column:1/-1}}
@@ -90,6 +74,35 @@
     margin-inline-start:auto; flex:0 0 auto; background:var(--amber-bg); color:var(--amber);
     font-size:13px; font-weight:800; border-radius:999px; padding:4px 10px;
   }
+  .start{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:var(--shadow); margin-bottom:12px}
+  .start .lab{display:block; font-weight:800; font-size:17px; margin:0 0 8px}
+  .start .row{margin-bottom:14px}
+  .start .chip{flex:1 1 auto; padding:9px 12px}
+  .go{width:100%; border:0; border-radius:20px; background:var(--accent); color:var(--accent-ink); padding:14px; min-height:76px}
+  .go b{display:block; font-size:24px; line-height:1.2}
+  .go span{font-size:15px}
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px}
+  .tiles button{background:var(--card); border:1px solid var(--line); border-radius:18px; color:var(--ink); padding:14px 6px; min-height:84px; font-weight:800; font-size:17px; box-shadow:var(--shadow)}
+  .tiles small{display:block; color:var(--muted); font-size:14px; font-weight:600}
+  .h-lib{font-size:22px; font-weight:800; margin:0 0 10px}
+  .ask{background:var(--amber-bg); border-radius:20px; padding:16px; margin-bottom:12px}
+  .ask b{display:block; font-size:18px; margin-bottom:10px}
+  .ask .chip{flex:1 1 auto; padding:9px 8px}
+  .ask .skip{background:none; border:0; color:var(--muted); font-weight:700; font-size:15px; margin-top:4px}
+  .day{display:flex; align-items:center; gap:14px; width:100%; text-align:right; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px; color:var(--ink)}
+  .day .n{flex:0 0 auto; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--card2); border:1px solid var(--line); font-size:20px; font-weight:800}
+  .day.done .n{background:var(--good); color:var(--card)}
+  .day.next{border:2px solid var(--accent)}
+  .day b{display:block; font-size:18px} .day small{color:var(--muted); font-size:15px}
+  /* night screen for sounds and breathing: always dark */
+  body.night{
+    --bg:#070a18; --bg2:#0b1024; --card:#141a36; --card2:#1a2145; --ink:#e3e6fb; --muted:#a3aad0; --line:#2a3160;
+    --accent:#9a8bf2; --accent-ink:#14102e; --amber:#f2c063; --amber-bg:#2a2412; --shadow:none; background:var(--bg);
+  }
+  .orb{width:min(62vw,250px); aspect-ratio:1; margin:26px auto; border-radius:50%; display:grid; place-items:center; text-align:center; position:relative}
+  .orb i{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 38% 32%, #a99cf5, #4a3da8 72%); opacity:.85}
+  .orb span{position:relative; font-size:25px; font-weight:800; color:#fff}
+  .left{text-align:center; font-size:20px; font-weight:800; color:var(--amber); margin:0 0 14px; font-variant-numeric:tabular-nums}
   .note{color:var(--muted); font-size:15px; margin:18px 2px 0}
 
   /* ---------- list ---------- */
@@ -248,16 +261,25 @@
   <section id="view-home" aria-label="מסך בית">
     <p class="greet" id="greet">שלום</p>
     <h1>מה מתאים עכשיו?</h1>
-    <p class="sub">בוחרים מספר. בלי לכתוב כלום. מדיטציה רק בעברית, מוזיקה בכל שפה.</p>
+    <p class="sub">לוחצים «התחל עכשיו», או בוחרים לבד מהספרייה.</p>
 
-    <button class="breath" id="breathBtn" aria-pressed="false">
-      <span class="circle" id="breathWord">נשימה</span>
-      <span>
-        <b>נשימה אחת לפני שבוחרים</b>
-        <span id="breathHint">הקישו, והעיגול יוביל: שאיפה 4 שניות, נשיפה 4 שניות</span>
-      </span>
-    </button>
+    <div class="ask" id="askBox" hidden></div>
 
+    <div class="start">
+      <span class="lab" id="moodLab">איך אתם עכשיו?</span>
+      <div class="row" id="moodRow" role="group" aria-labelledby="moodLab"></div>
+      <span class="lab" id="minLab">כמה זמן יש?</span>
+      <div class="row" id="minRow" role="group" aria-labelledby="minLab"></div>
+      <button class="go" id="goBtn"><b>התחל עכשיו</b><span id="goHint"></span></button>
+    </div>
+
+    <div class="tiles">
+      <button id="tileBreath">נשימה<small>3 דקות</small></button>
+      <button id="tileSound">צלילי שינה<small>נכבים לבד</small></button>
+      <button id="tilePath">7 ימים<small id="pathCount"></small></button>
+    </div>
+
+    <p class="h-lib">הספרייה</p>
     <div class="modes" id="modes"></div>
 
     <button class="addcta" id="addBtn">
@@ -280,6 +302,34 @@
       מנגנים סרטון, מקישים על «שמור למועדפים», והוא יחכה כאן.
     </div>
     <p class="note" id="learnNote"></p>
+  </section>
+
+  <!-- ======== SOUND / BREATH ======== -->
+  <section id="view-sound" aria-label="צלילים ונשימה" hidden>
+    <button class="back" id="soundBack">‹ סיום וחזרה</button>
+    <h2 id="soundTitle"></h2>
+    <p class="list-sub" id="soundSub"></p>
+    <div class="orb"><i id="orb"></i><span id="orbWord"></span></div>
+    <p class="left" id="soundLeft" role="timer"></p>
+    <div class="big-actions" style="margin-bottom:12px">
+      <button id="soundPlay">עצור</button>
+      <button id="soundDim">מסך חשוך</button>
+    </div>
+    <div class="panel" id="soundPick"><h3>צליל</h3><div class="row" id="soundRow" role="group" aria-label="בחירת צליל"></div></div>
+    <div class="panel"><h3>כמה זמן</h3><div class="row" id="soundMin" role="group" aria-label="משך בדקות"></div></div>
+    <p class="note" id="soundNote"></p>
+  </section>
+
+  <!-- ======== 7 DAYS ======== -->
+  <section id="view-path" aria-label="מסלול 7 ימים" hidden>
+    <button class="back" data-go="home">‹ חזרה לבחירה</button>
+    <h2>7 ימים ראשונים</h2>
+    <p class="list-sub">תרגול קצר בכל פעם. פספסתם יום? ממשיכים מאותו מקום, שום דבר לא מתאפס.</p>
+    <div class="items" id="days"></div>
+    <h2 style="margin-top:28px">מה עוזר לכם</h2>
+    <p class="list-sub" id="insSub"></p>
+    <div class="items" id="insights"></div>
+    <button class="cancel" id="clearLog">מחיקת יומן התרגול</button>
   </section>
 
   <!-- ======== ADD / EDIT LINK ======== -->
@@ -383,7 +433,8 @@
       <li><span class="n">1</span><span><b>מדיטציה רק בעברית</b><span>במצבי שינה, בוקר ומנטרות כל ההנחיה בעברית. במוזיקה השפה חופשית.</span></span></li>
       <li><span class="n">2</span><span><b>ציון התאמה</b><span>לכל סרטון ציון עד 100. הדירוג שלכם מזיז אותו: 5 מעלה, 1 מוריד ומסתיר.</span></span></li>
       <li><span class="n">3</span><span><b>מנטרות בלולאה</b><span>במצב 4 הסרטון חוזר על עצמו, והטיימר מכבה אותו לבד.</span></span></li>
-      <li><span class="n">4</span><span><b>פרסומות</b><span>הנגן הוא של YouTube. בלי YouTube Premium עלולה להופיע פרסומת.</span></span></li>
+      <li><span class="n">4</span><span><b>מסך נעול</b><span>צלילי השינה והנשימה נבנו להמשיך גם במסך נעול. סרטוני YouTube נעצרים בנעילה, אלא אם יש YouTube Premium.</span></span></li>
+      <li><span class="n">5</span><span><b>פרסומות</b><span>הנגן הוא של YouTube. בלי YouTube Premium עלולה להופיע פרסומת.</span></span></li>
     </ol>
   </section>
 </main>
@@ -443,8 +494,8 @@ var CATS = [
 
 /* learning state: saved on this device, except hidden (this visit only) */
 var ratings = {}, favs = {}, hidden = {}, kindWeight = {};
-var myItems = [], myCats = [];
-var currentCat = null, currentList = [], current = null, timerId = null, timerEnd = 0, timerTick = null;
+var myItems = [], myCats = [], log = [], pathDone = {}, pending = null;
+var currentCat = null, currentList = [], current = null, timerId = null, timerEnd = 0, timerMin = 0, timerTick = null;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -452,7 +503,7 @@ function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<
 /* ---------- my links: private storage on this device ---------- */
 var STORE_KEY = "meditation-music-app.v1";
 var ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
-function snapshot(){ return {app:"meditation-music-app", version:1, items:myItems, cats:myCats, ratings:ratings, favs:favs, kindWeight:kindWeight}; }
+function snapshot(){ return {app:"meditation-music-app", version:1, items:myItems, cats:myCats, ratings:ratings, favs:favs, kindWeight:kindWeight, log:log, pathDone:pathDone, pending:pending}; }
 function save(){
   try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot())); return true; }
   catch(e){ return false; }
@@ -495,6 +546,7 @@ function allCats(){ return CATS.concat(myCats.map(function(c, i){ return {key:c.
 function allItems(){ return myItems.concat(VIDEOS); }
 function pruneCats(){ myCats = myCats.filter(function(c){ return myItems.some(function(v){ return v.cats[0] === c.key; }); }); }
 function starText(n){ return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+function okEntry(e){ return !!e && isFinite(e.ts) && typeof e.name === "string" && isFinite(e.min) && (!e.felt || [1,2,3].indexOf(e.felt) > -1); }
 /* merge data from storage or an import; every value is checked. returns [added, skipped] */
 function mergeData(d){
   var added = 0, skipped = 0, map = Object.create(null), idMap = Object.create(null);
@@ -528,10 +580,17 @@ function mergeData(d){
   Object.keys(d.kindWeight || {}).forEach(function(k){
     if (VIDEOS.some(function(v){ return v.kind === k; }) && kindWeight[k] === undefined && isFinite(d.kindWeight[k])) kindWeight[k] = +d.kindWeight[k];
   });
+  (Array.isArray(d.log) ? d.log : []).forEach(function(e){ if (okEntry(e) && !log.some(function(x){ return x.ts === e.ts; })) log.push({ts:e.ts, name:e.name.slice(0,200), min:e.min, felt:e.felt || 0}); });
+  log.sort(function(a,b){ return a.ts - b.ts; }); log = log.slice(-500);
+  Object.keys(d.pathDone || {}).forEach(function(k){ if (/^[1-7]$/.test(k) && d.pathDone[k] === true) pathDone[k] = true; });
   pruneCats();
   return [added, skipped];
 }
-try { mergeData(JSON.parse(localStorage.getItem(STORE_KEY) || "null")); } catch(e){}
+try {
+  var stored = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  mergeData(stored);
+  if (stored && okEntry(stored.pending)) pending = stored.pending;
+} catch(e){}
 
 function adjScore(v){
   var s = v.score + (kindWeight[v.kind] || 0);
@@ -546,19 +605,20 @@ function toast(msg){
 
 /* ---------- views ---------- */
 function show(view){
-  ["home","list","form","player","help"].forEach(function(v){ $("view-"+v).hidden = (v !== view); });
+  ["home","list","form","player","sound","path","help"].forEach(function(v){ $("view-"+v).hidden = (v !== view); });
   var navKey = view === "list" && currentCat === "fav" ? "fav" : (view === "help" ? "help" : "home");
   document.querySelectorAll("nav button").forEach(function(b){
     if (b.dataset.go === navKey) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
+  document.body.classList.toggle("night", view === "sound");
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(function(b){
   b.addEventListener("click", function(){
     var go = b.dataset.go;
     if (go === "fav") openCat("fav");
-    else { stopPlayer(); show(go); }
+    else { stopPlayer(); if (go === "home") renderHome(); show(go); }
   });
 });
 
@@ -574,6 +634,8 @@ function renderHome(){
   var h = new Date().getHours();
   $("greet").textContent = h < 5 ? "לילה טוב" : h < 12 ? "בוקר טוב" : h < 18 ? "צהריים טובים" : "ערב טוב";
   var rec = recommendedCat();
+  renderStart(); renderAsk();
+  $("pathCount").textContent = Object.keys(pathDone).length + " מתוך 7";
   $("modes").innerHTML = allCats().map(function(c){
     var count = c.key === "fav"
       ? Object.keys(favs).length
@@ -589,21 +651,193 @@ function renderHome(){
   });
 }
 
-/* breathing */
-var breathTimer = null;
-$("breathBtn").addEventListener("click", function(){
-  var btn = this, word = $("breathWord");
-  var on = btn.classList.toggle("on");
-  btn.setAttribute("aria-pressed", on ? "true" : "false");
-  clearInterval(breathTimer);
-  if (!on){ word.textContent = "נשימה"; $("breathHint").textContent = "הקישו, והעיגול יוביל: שאיפה 4 שניות, נשיפה 4 שניות"; return; }
-  var inhale = true;
-  word.textContent = "שאיפה"; $("breathHint").textContent = "הקישו שוב כדי לעצור";
-  breathTimer = setInterval(function(){
-    inhale = !inhale;
-    word.textContent = inhale ? "שאיפה" : "נשיפה";
-  }, 4000);
+/* ---------- start now ---------- */
+var MOODS = [["stress","לחוץ"],["tired","עייף"],["awake","לא נרדם"],["ok","בסדר"]];
+var mood = null, startMin = 10, lastPick = null;
+function chips(row, list, value, onPick){
+  $(row).innerHTML = list.map(function(x){ return '<button type="button" class="chip" data-v="' + x[0] + '" aria-pressed="' + (String(x[0]) === String(value)) + '">' + x[1] + '</button>'; }).join("");
+  $(row).querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ onPick(b.dataset.v); }); });
+}
+function plan(){
+  var h = new Date().getHours(), night = h >= 22 || h < 5;
+  if (startMin === 3) return {type:"breath", min:3, label:"נשימה מודרכת, 3 דקות"};
+  if (mood === "awake" || (night && !mood)) return {type:"sound", min:startMin, label:"צלילי שינה, " + startMin + " דקות"};
+  var cat = mood === "stress" ? "sleep" : mood === "tired" ? "energy" : (recommendedCat() === "mantra" ? "sleep" : recommendedCat());
+  return {type:"video", cat:cat, min:startMin, label:"מתוך «" + CATS.filter(function(c){ return c.key === cat; })[0].title + "», " + startMin + " דקות"};
+}
+function renderStart(){
+  chips("moodRow", MOODS, mood, function(v){ mood = mood === v ? null : v; renderStart(); });
+  chips("minRow", [[3,"3 דקות"],[10,"10 דקות"],[20,"20 דקות"]], startMin, function(v){ startMin = +v; renderStart(); });
+  $("goHint").textContent = plan().label;
+}
+$("goBtn").addEventListener("click", function(){
+  var p = plan();
+  if (p.type === "breath") return openSound("breath", p.min);
+  if (p.type === "sound") return openSound(lastSound, p.min);
+  openCat(p.cat);
+  var top = currentList.filter(function(v){ return !v.own || v.yt; }).sort(function(a,b){ return rank(b) - rank(a); }).slice(0,4);
+  var pool = top.filter(function(v){ return v.id !== lastPick; });
+  if (!pool.length) pool = top;
+  if (!pool.length){ toast("אין כרגע סרטונים בקטגוריה הזאת"); return; }
+  var v = pool[Math.floor(Math.random() * pool.length)];
+  lastPick = v.id; play(v); setTimer(p.min);
 });
+function rank(v){ return v.own ? 70 + (ratings[v.id] || 3) * 6 + (favs[v.id] ? 6 : 0) : adjScore(v); }
+$("tileBreath").addEventListener("click", function(){ openSound("breath", 3); });
+$("tileSound").addEventListener("click", function(){ openSound(lastSound, 30); });
+$("tilePath").addEventListener("click", function(){ stopPlayer(); renderPath(); show("path"); });
+
+/* ---------- practice log ---------- */
+var session = null;
+function beginSession(name, day){ endSession(); session = {name:name, day:day || 0, ts:Date.now(), sec:null}; }
+function endSession(){
+  var x = session; session = null;
+  if (!x) return;
+  var sec = x.sec === null ? (Date.now() - x.ts) / 1000 : x.sec;
+  if (sec < 45) return;
+  if (x.day) pathDone[x.day] = true;
+  pending = {ts:x.ts, name:x.name, min:Math.max(1, Math.round(sec / 60)), felt:0};
+  log.push(pending); log = log.slice(-500); save();
+}
+function renderAsk(){
+  var box = $("askBox"); box.hidden = !pending;
+  if (!pending) return;
+  box.innerHTML = '<b>אחרי «' + esc(pending.name) + '», איך אתם לעומת קודם?</b><div class="row" id="askRow"></div><button class="skip" id="askSkip">דלג</button>';
+  chips("askRow", [[3,"יותר רגוע"],[2,"אותו דבר"],[1,"פחות טוב"]], 0, function(v){
+    log.forEach(function(e){ if (e.ts === pending.ts) e.felt = +v; });
+    pending = null; saveOrWarn("נרשם. רואים את הסיכום ב«7 ימים»"); renderAsk();
+  });
+  $("askSkip").addEventListener("click", function(){ pending = null; save(); renderAsk(); });
+}
+
+/* ---------- 7 day path ---------- */
+var DAYS = [
+  {t:"נשימה ראשונה", s:"נשימה מודרכת, דקה אחת", run:function(d){ openSound("breath", 1, d); }},
+  {t:"מאריכים את הנשיפה", s:"נשימה מודרכת, 3 דקות", run:function(d){ openSound("breath", 3, d); }},
+  {t:"משחררים מתח", s:"מדיטציה בעברית, 10 דקות", run:function(d){ playDay("xbQ3YQYr-LA", 10, d); }},
+  {t:"ערב עם הגלים", s:"צליל גלים, 10 דקות", run:function(d){ openSound("waves", 10, d); }},
+  {t:"פותחים בוקר", s:"הצהרות חיוביות בעברית, 10 דקות", run:function(d){ playDay("qWxXyPnRNoA", 10, d); }},
+  {t:"חמש דקות נשימה", s:"נשימה מודרכת, 5 דקות", run:function(d){ openSound("breath", 5, d); }},
+  {t:"שקט ואהבה עצמית", s:"מדיטציה בעברית, 20 דקות", run:function(d){ playDay("VZlk9Jz0_po", 20, d); }}
+];
+function playDay(id, min, day){
+  var v = VIDEOS.filter(function(x){ return x.id === id; })[0];
+  openCat(v.cats[0]); play(v, day); setTimer(min);
+}
+function renderPath(){
+  var next = 0;
+  for (var i = 1; i <= 7 && !next; i++) if (!pathDone[i]) next = i;
+  $("days").innerHTML = DAYS.map(function(d, i){
+    var n = i + 1;
+    return '<button class="day' + (pathDone[n] ? " done" : "") + (n === next ? " next" : "") + '" data-d="' + n + '"><span class="n">' + (pathDone[n] ? "✓" : n) + '</span><span><b>' + d.t + '</b><small>' + d.s + (pathDone[n] ? " · בוצע" : n === next ? " · הבא בתור" : "") + '</small></span></button>';
+  }).join("");
+  document.querySelectorAll(".day").forEach(function(b){ b.addEventListener("click", function(){ DAYS[b.dataset.d - 1].run(+b.dataset.d); }); });
+  var total = log.reduce(function(a,e){ return a + e.min; }, 0), by = Object.create(null);
+  log.forEach(function(e){ if (e.felt){ var x = by[e.name] = by[e.name] || {n:0, good:0}; x.n++; if (e.felt === 3) x.good++; } });
+  var rows = Object.keys(by).map(function(k){ return {k:k, n:by[k].n, good:by[k].good}; }).sort(function(a,b){ return b.good / b.n - a.good / a.n || b.n - a.n; }).slice(0,5);
+  $("insSub").textContent = log.length ? "תרגולים: " + log.length + " · דקות בסך הכול: " + total + ". נשמר רק במכשיר הזה." : "אחרי כל תרגול נשאל איך אתם, וכאן יופיע מה עבד הכי טוב.";
+  $("insights").innerHTML = rows.map(function(x){ return '<div class="day"><span><b>' + esc(x.k) + '</b><small>יותר רגוע ב־' + x.good + ' מתוך ' + x.n + '</small></span></div>'; }).join("");
+  $("clearLog").hidden = !log.length;
+}
+$("clearLog").addEventListener("click", function(){
+  if (!confirm("למחוק את יומן התרגול ואת ההתקדמות במסלול? הקישורים והדירוגים יישארו.")) return;
+  log = []; pathDone = {}; pending = null; saveOrWarn("היומן נמחק"); renderPath();
+});
+
+/* ---------- own sounds and guided breathing ----------
+   Plain audio files in an <audio> element, so iOS can keep playing on the lock screen.
+   iOS ignores volume changes from a page, so the fade-out is a separate recorded file. */
+var SOUNDS = {
+  rain:{t:"גשם", s:"גשם רציף ורך"}, waves:{t:"גלים", s:"גלי ים איטיים"}, warm:{t:"רעש חום", s:"רעש נמוך ואחיד שמכסה רעשים"},
+  breath:{t:"נשימה מודרכת", s:"שואפים, עוד שאיפה קטנה, ונשיפה ארוכה. אפשר לעצום עיניים וללכת אחרי הצליל."}
+};
+var FADE = 45, audio = new Audio(), snd = null, lastSound = "rain", raf = 0, wake = null;
+audio.preload = "auto";
+if (navigator.audioSession) try { navigator.audioSession.type = "playback"; } catch(e){}
+function openSound(kind, min, day){
+  stopPlayer();
+  if (kind !== "breath") lastSound = kind;
+  snd = {kind:kind, target:min * 60, played:0, last:0, phase:"main"};
+  beginSession(SOUNDS[kind].t, day); session.sec = 0;
+  audio.loop = true; audio.src = "audio/" + kind + ".m4a";
+  startAudio(); renderSound(); show("sound"); draw();
+  if ("mediaSession" in navigator && window.MediaMetadata){
+    navigator.mediaSession.metadata = new MediaMetadata({title:SOUNDS[kind].t, artist:"מדיטציה ומוזיקה"});
+    try { navigator.mediaSession.setActionHandler("play", startAudio); navigator.mediaSession.setActionHandler("pause", function(){ audio.pause(); }); } catch(e){}
+  }
+}
+function startAudio(){
+  var p = audio.play();
+  if (p) p.catch(function(e){ if (snd && e.name !== "AbortError") toast("הצליל לא התחיל. לחצו «נגן»"); });
+}
+function stopSound(){
+  cancelAnimationFrame(raf); if (!snd) return;
+  snd = null; audio.pause(); audio.removeAttribute("src"); audio.load(); keepAwake(false);
+}
+function keepAwake(on){
+  if (!on){ if (wake) wake.release().catch(function(){}); wake = null; return; }
+  if (navigator.wakeLock && !wake) navigator.wakeLock.request("screen").then(function(w){
+    if (!snd || audio.paused){ w.release(); return; }
+    wake = w; w.addEventListener("release", function(){ if (wake === w) wake = null; });
+  }).catch(function(){});
+}
+function clock(sec){ sec = Math.max(0, Math.ceil(sec)); var m = Math.floor(sec / 60), x = sec % 60; return m + ":" + (x < 10 ? "0" : "") + x; }
+function renderSound(){
+  var b = snd.kind === "breath";
+  $("soundTitle").textContent = SOUNDS[snd.kind].t; $("soundSub").textContent = SOUNDS[snd.kind].s;
+  $("soundPick").hidden = b;
+  $("soundNote").textContent = b ? "מרגישים סחרחורת? עוצרים וחוזרים לנשימה רגילה." : "אפשר לנעול את המסך. הצליל נחלש לאט בסוף ונכבה לבד.";
+  chips("soundRow", ["rain","waves","warm"].map(function(k){ return [k, SOUNDS[k].t]; }), snd.kind, function(k){ openSound(k, Math.max(1, Math.ceil((snd.target - snd.played) / 60)), session && session.day); });
+  chips("soundMin", b ? [[1,"דקה"],[3,"3 דקות"],[5,"5 דקות"]] : [[10,"10"],[20,"20"],[30,"30"],[60,"60"],[480,"כל הלילה"]], snd.target / 60, function(m){
+    if (snd.phase !== "main") return openSound(snd.kind, +m);
+    snd.target = +m * 60; if (snd.played >= snd.target) snd.played = 0;
+    renderSound(); if (audio.paused) startAudio();
+  });
+  $("soundLeft").textContent = "נשארו " + clock(snd.target - snd.played);
+}
+audio.addEventListener("timeupdate", function(){
+  if (!snd) return;
+  var t = audio.currentTime, d = t - snd.last;
+  if (d < -1 && audio.loop && audio.duration) d += audio.duration; /* the file looped */
+  snd.last = t;
+  if (d > 0 && !audio.paused){ snd.played += d; if (session) session.sec = snd.played; }
+  var left = snd.target - snd.played;
+  $("soundLeft").textContent = snd.phase === "gong" ? "סיימתם" : "נשארו " + clock(left);
+  if (snd.phase !== "main") return;
+  if (snd.kind === "breath" ? left <= .3 : left <= FADE) nextFile(snd.kind === "breath" ? "gong" : "fade", snd.kind === "breath" ? "gong" : snd.kind + "-end");
+});
+function nextFile(phase, file){
+  snd.phase = phase; snd.last = 0; audio.loop = false; audio.src = "audio/" + file + ".m4a"; startAudio();
+}
+audio.addEventListener("ended", function(){
+  if (!snd) return;
+  stopPlayer(); renderHome(); show("home"); toast("סיימתם את התרגול");
+});
+audio.addEventListener("error", function(){ if (snd) toast("הצליל לא נטען. בדקו את החיבור לאינטרנט"); });
+audio.addEventListener("play", function(){ $("soundPlay").textContent = "עצור"; if (snd && snd.kind === "breath") keepAwake(true); });
+audio.addEventListener("pause", function(){ $("soundPlay").textContent = "נגן"; keepAwake(false); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden && snd && snd.kind === "breath" && !audio.paused) keepAwake(true); });
+$("soundPlay").addEventListener("click", function(){ if (audio.paused) startAudio(); else audio.pause(); });
+$("soundDim").addEventListener("click", function(){ $("dim").classList.add("show"); });
+$("soundBack").addEventListener("click", function(){ stopPlayer(); renderHome(); show("home"); });
+/* the circle follows the recording itself: 3 s in, 1 s more, 6 s out */
+var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){
+  cancelAnimationFrame(raf); if (!snd) return;
+  var k = .8, word = "";
+  if (snd.kind === "breath"){
+    if (snd.phase === "gong") word = "כל הכבוד";
+    else {
+      var c = audio.currentTime % 10, ease = function(x){ return (1 - Math.cos(Math.PI * x)) / 2; };
+      if (c < 3){ k = .5 + .38 * ease(c / 3); word = "שאיפה"; }
+      else if (c < 4){ k = .88 + .12 * ease(c - 3); word = "עוד קצת"; }
+      else { k = 1 - .5 * ease((c - 4) / 6); word = "נשיפה ארוכה"; }
+    }
+  } else { k = .78 + .04 * Math.sin(Date.now() / 2500); word = SOUNDS[snd.kind].t; }
+  $("orb").style.transform = "scale(" + (calm ? .85 : k).toFixed(3) + ")";
+  if ($("orbWord").textContent !== word) $("orbWord").textContent = word;
+  raf = requestAnimationFrame(draw);
+}
 
 /* ---------- list ---------- */
 function openCat(key){
@@ -788,7 +1022,8 @@ function metaText(v, loop){
   return v.own ? "הוספתי · " + v.kind + (ratings[v.id] ? " · " + starText(ratings[v.id]) : "") + (loop ? " · מתנגן בלולאה" : "")
     : v.kind + " · ציון התאמה " + adjScore(v) + (loop ? " · מתנגן בלולאה" : "");
 }
-function play(v){
+function play(v, day){
+  stopSound(); beginSession(v.t, day);
   var vid = v.own ? v.yt : v.id;
   current = v;
   var loop = currentCat === "mantra";
@@ -800,10 +1035,11 @@ function play(v){
   $("nowNotes").textContent = v.notes || ""; $("nowNotes").hidden = !v.notes;
   $("openYt").href = "https://www.youtube.com/watch?v=" + vid;
   $("hideBtn").hidden = !!v.own;
-  renderRate(); renderFav(); renderTimer(0);
+  renderRate(); renderFav(); renderTimer(timerId ? timerMin : 0);
   show("player");
 }
 function stopPlayer(){
+  endSession(); stopSound();
   clearTimeout(timerId); clearInterval(timerTick);
   timerId = null; timerEnd = 0;
   var f = $("yt"); if (f.src) f.removeAttribute("src");
@@ -859,7 +1095,7 @@ $("favBtn").addEventListener("click", function(){
 
 /* sleep timer */
 function renderTimer(activeMin){
-  $("timerRow").innerHTML = [0,15,30,45,60].map(function(m){
+  $("timerRow").innerHTML = [0,10,20,30,45,60].map(function(m){
     return '<button class="chip" data-m="' + m + '" aria-pressed="' + (m === activeMin) + '">' +
       (m === 0 ? "בלי טיימר" : m + " דקות") + '</button>';
   }).join("");
@@ -870,10 +1106,10 @@ function renderTimer(activeMin){
 }
 function setTimer(min){
   clearTimeout(timerId); clearInterval(timerTick);
-  renderTimer(min);
+  timerId = null; renderTimer(min);
   if (!min){ toast("הטיימר בוטל"); return; }
-  timerEnd = Date.now() + min * 60000;
-  toast("ייכבה בעוד " + min + " דקות. לילה טוב");
+  timerMin = min; timerEnd = Date.now() + min * 60000;
+  toast("ייכבה בעוד " + min + " דקות");
   var tick = function(){
     var left = Math.max(0, timerEnd - Date.now());
     var mm = Math.floor(left / 60000), ss = Math.floor(left % 60000 / 1000);
@@ -883,10 +1119,9 @@ function setTimer(min){
   timerId = setTimeout(function(){
     var f = $("yt");
     try { f.contentWindow.postMessage(JSON.stringify({event:"command", func:"pauseVideo", args:[]}), "*"); } catch(e){}
-    setTimeout(stopPlayer, 400);
-    $("timerLeft").textContent = "· כובה";
+    setTimeout(function(){ stopPlayer(); renderHome(); show("home"); }, 400);
     renderTimer(0);
-    toast("הטיימר כיבה את הניגון");
+    toast("הזמן נגמר. סיימתם את התרגול");
   }, min * 60000);
 }
 
